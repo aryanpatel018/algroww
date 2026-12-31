@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algroww — Turn Your Local Shop Into a Local Brand</title>
+    <meta name="description" content="Algroww helps local vendors and shops grow online with mobile-first websites, Local SEO, Google Maps ranking, and hyper-local Meta & Google Ads.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                        },
+                        brand: {
+                            blue: '#2563EB',
+                            blueDark: '#1D4ED8',
+                            emerald: '#10B981',
+                            emeraldDark: '#059669',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+                        'glow': '0 10px 30px -5px rgba(37, 99, 235, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles for Range Sliders & Scroll Reveal -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #0F172A;
+            background-color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Custom Range Slider Styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #E2E8F0;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #2563EB;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #2563EB;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+            cursor: pointer;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Hero Background Pattern */
+        .hero-grid {
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- ==================== STICKY NAVBAR ==================== -->
+    <header id="navbar" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Clean Growth Arrow SVG Icon -->
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6"></path>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-2xl tracking-tight text-slate-900 leading-none">
+                            Al<span class="text-blue-600">groww</span>
+                        </span>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-600">Local Growth Agency</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Services</a>
+                    <a href="#process" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Process</a>
+                    <a href="#calculator" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Calculator</a>
+                    <a href="#pricing" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Pricing</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="#contact" onclick="preselectService('Free Local Growth Audit')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-glow transition-all hover:-translate-y-0.5">
+                        Get Free Audit
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                    <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600">Services</a>
+                <a href="#process" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600">Process</a>
+                <a href="#calculator" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600">Growth Calculator</a>
+                <a href="#pricing" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600">Pricing</a>
+                <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600">Contact</a>
+                <div class="pt-3">
+                    <a href="#contact" onclick="preselectService('Free Local Growth Audit')" class="mobile-nav-link flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md">
+                        Get Free Audit
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white pt-14 pb-20 lg:pt-24 lg:pb-28">
+        <!-- Subtle Dot Pattern -->
+        <div class="absolute inset-0 hero-grid opacity-40 pointer-events-none"></div>
+        <!-- Soft Gradient Blobs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-100 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-emerald-100 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/70 text-blue-700 text-xs sm:text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Trusted by 120+ Local Shops & Vendors Across India
+                    </div>
+
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-6">
+                        Turn Your Local Shop Into a <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-500">Local Brand</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+                        We build fast, mobile-first websites, rank your business <strong class="text-slate-800">#1 on Google Maps</strong>, and run hyper-local Instagram & Google Ads that bring real walk-in customers, phone calls, and WhatsApp orders every day.
+                    </p>
+
+                    <!-- Primary & Secondary CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                        <a href="#contact" onclick="preselectService('Website + Local SEO + Ads')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base shadow-glow transition-all hover:-translate-y-0.5">
+                            Get Started Today
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/919369309373?text=Hi%20Algroww!%20I%20want%20to%20grow%20my%20local%20shop%20online." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 font-semibold text-base border border-slate-200 hover:border-emerald-300 shadow-sm transition-all">
+                            <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.094c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.672-3.094-1.344-5.109-4.484-5.266-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.828 1.359 1.781 2.203 1.219 1.094 2.25 1.438 2.563 1.594.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+                            </svg>
+                            Chat on WhatsApp
+                        </a>
+                    </div>
+
+                    <!-- Trust Micro-Metrics -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Live in 7 Days</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>No Hidden Contracts</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Built for Local ROI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Stylish Local Growth Dashboard Card -->
+                <div class="lg:col-span-6">
+                    <div class="relative mx-auto max-w-lg lg:max-w-none">
+                        <!-- Main Dashboard Card -->
+                        <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-800 relative overflow-hidden">
+                            <!-- Top Glow -->
+                            <div class="absolute -top-20 -right-20 w-56 h-56 bg-blue-600/30 rounded-full blur-3xl pointer-events-none"></div>
+
+                            <!-- Card Header -->
+                            <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-800">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400 font-medium">Client Growth Dashboard</p>
+                                        <h3 class="font-heading font-bold text-base text-white">Local Shop Performance</h3>
+                                    </div>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-semibold border border-emerald-500/20">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                                    Live
+                                </span>
+                            </div>
+
+                            <!-- Key Metrics Grid -->
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <!-- Stat 1 -->
+                                <div class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700/60">
+                                    <p class="text-xs text-slate-400 mb-1">Google Maps Views</p>
+                                    <div class="flex items-baseline gap-2">
+                                        <span class="font-heading text-2xl sm:text-3xl font-extrabold text-white">14.8K</span>
+                                        <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">+280%</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 mt-1.5">Ranked #1 for "near me"</p>
+                                </div>
+                                <!-- Stat 2 -->
+                                <div class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700/60">
+                                    <p class="text-xs text-slate-400 mb-1">Monthly Local Leads</p>
+                                    <div class="flex items-baseline gap-2">
+                                        <span class="font-heading text-2xl sm:text-3xl font-extrabold text-white">342</span>
+                                        <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">+165%</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 mt-1.5">Calls & WhatsApp inquiries</p>
+                                </div>
+                            </div>
+
+                            <!-- Mini Growth Bar Chart -->
+                            <div class="bg-slate-800/50 rounded-2xl p-4 border border-slate-700/50 mb-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-medium text-slate-300">Monthly Footfall & Online Orders</span>
+                                    <span class="text-xs font-semibold text-blue-400">Last 6 Months</span>
+                                </div>
+                                <div class="flex items-end justify-between gap-2 h-24 pt-2">
+                                    <div class="w-full bg-slate-700 rounded-t-lg h-[28%] transition-all hover:bg-blue-500"></div>
+                                    <div class="w-full bg-slate-700 rounded-t-lg h-[42%] transition-all hover:bg-blue-500"></div>
+                                    <div class="w-full bg-blue-600/60 rounded-t-lg h-[55%] transition-all hover:bg-blue-500"></div>
+                                    <div class="w-full bg-blue-600/80 rounded-t-lg h-[72%] transition-all hover:bg-blue-500"></div>
+                                    <div class="w-full bg-blue-500 rounded-t-lg h-[86%] transition-all hover:bg-blue-400"></div>
+                                    <div class="w-full bg-gradient-to-t from-blue-600 to-emerald-400 rounded-t-lg h-[100%] shadow-lg"></div>
+                                </div>
+                            </div>
+
+                            <!-- Active Campaigns Strip -->
+                            <div class="flex items-center justify-between bg-slate-800/80 rounded-xl px-4 py-3 border border-slate-700/60">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-semibold text-white">Active Hyper-Local Ads</p>
+                                        <p class="text-[11px] text-slate-400">Instagram + Google Search (5km radius)</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-emerald-400">4.6x ROAS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LOCAL BUSINESS CATEGORIES STRIP ==================== -->
+    <section class="bg-slate-50 border-y border-slate-200/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-6">
+                Built Specifically For Local Businesses & Neighborhood Brands
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                <!-- Category 1 -->
+                <div class="flex items-center justify-center gap-2.5 bg-white px-4 py-3.5 rounded-xl border border-slate-200/80 shadow-sm hover:border-blue-300 hover:shadow-md transition-all">
+                    <span class="text-lg">✂️</span>
+                    <span class="text-sm font-semibold text-slate-700">Salons & Parlours</span>
+                </div>
+                <!-- Category 2 -->
+                <div class="flex items-center justify-center gap-2.5 bg-white px-4 py-3.5 rounded-xl border border-slate-200/80 shadow-sm hover:border-blue-300 hover:shadow-md transition-all">
+                    <span class="text-lg">☕</span>
+                    <span class="text-sm font-semibold text-slate-700">Cafes & Kitchens</span>
+                </div>
+                <!-- Category 3 -->
+                <div class="flex items-center justify-center gap-2.5 bg-white px-4 py-3.5 rounded-xl border border-slate-200/80 shadow-sm hover:border-blue-300 hover:shadow-md transition-all">
+                    <span class="text-lg">🏥</span>
+                    <span class="text-sm font-semibold text-slate-700">Clinics & Labs</span>
+                </div>
+                <!-- Category 4 -->
+                <div class="flex items-center justify-center gap-2.5 bg-white px-4 py-3.5 rounded-xl border border-slate-200/80 shadow-sm hover:border-blue-300 hover:shadow-md transition-all">
+                    <span class="text-lg">🛍️</span>
+                    <span class="text-sm font-semibold text-slate-700">Retail Shops</span>
+                </div>
+                <!-- Category 5 -->
+                <div class="flex items-center justify-center gap-2.5 bg-white px-4 py-3.5 rounded-xl border border-slate-200/80 shadow-sm hover:border-blue-300 hover:shadow-md transition-all">
+                    <span class="text-lg">🏋️</span>
+                    <span class="text-sm font-semibold text-slate-700">Gyms & Studios</span>
+                </div>
+                <!-- Category 6 -->
+                <div class="flex items-center justify-center gap-2.5 bg-white px-4 py-3.5 rounded-xl border border-slate-200/80 shadow-sm hover:border-blue-300 hover:shadow-md transition-all">
+                    <span class="text-lg">🔧</span>
+                    <span class="text-sm font-semibold text-slate-700">Service Vendors</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3">Our Core Services</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
+                    Everything Your Local Shop Needs to Dominate Online
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    No confusing tech jargon. Just proven digital systems designed to bring more customers through your doors and onto your WhatsApp.
+                </p>
+            </div>
+
+            <!-- 3 Service Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1: Website Design & Development -->
+                <div class="reveal bg-white rounded-3xl p-8 border border-slate-200 shadow-soft hover:border-blue-400 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-3">Website Design & Development</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Your 24/7 digital storefront. We design fast, mobile-first websites that make your local business look trustworthy and premium.
+                    </p>
+                    <ul class="space-y-3 mb-8 flex-1 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Mobile-first, ultra-fast responsive design</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Digital product/service catalog & pricing menu</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Direct 1-click WhatsApp booking & ordering</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" onclick="preselectService('Website Design & Development')" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-semibold text-sm transition-colors">
+                        Inquire Now
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Service 2: Local SEO Marketing -->
+                <div class="reveal bg-white rounded-3xl p-8 border border-slate-200 shadow-soft hover:border-emerald-400 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-3">Local SEO & Google Maps</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Show up first when nearby customers search for your products or services on Google Search and Google Maps.
+                    </p>
+                    <ul class="space-y-3 mb-8 flex-1 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Complete Google Business Profile optimization</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Rank #1 on Google Maps & "near me" searches</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>5-star customer review growth strategy</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" onclick="preselectService('Local SEO Marketing')" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-semibold text-sm transition-colors">
+                        Inquire Now
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Service 3: Online Advertising (Meta & Google Ads) -->
+                <div class="reveal bg-white rounded-3xl p-8 border border-slate-200 shadow-soft hover:border-blue-400 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-3">Online Ads (Meta & Google)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Stop wasting money on random boosted posts. We run hyper-local ad campaigns targeted within 3–10 km of your shop.
+                    </p>
+                    <ul class="space-y-3 mb-8 flex-1 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Hyper-local Instagram, Facebook & Google Ads</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Designed for real footfall, calls & WhatsApp leads</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Weekly transparent ROI & lead tracking reports</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" onclick="preselectService('Online Ads (Meta & Google)')" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-semibold text-sm transition-colors">
+                        Inquire Now
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE LOCAL GROWTH ESTIMATOR ==================== -->
+    <section id="calculator" class="py-20 lg:py-24 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Decorative Blur -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-600/20 blur-3xl rounded-full pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-3 border border-blue-400/20">Interactive ROI Tool</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mb-4">
+                    Local Growth Estimator
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Adjust the sliders below to see how many local customers and extra monthly revenue Algroww can generate for your shop.
+                </p>
+            </div>
+
+            <div class="reveal bg-slate-800/80 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-slate-700/80 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Left: Sliders -->
+                    <div class="lg:col-span-6 space-y-8">
+                        <!-- Slider 1: Monthly Ad Budget -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <label for="budget-slider" class="text-sm font-semibold text-slate-200">Monthly Ad Budget</label>
+                                <span id="budget-display" class="font-heading text-2xl font-extrabold text-blue-400">₹10,000</span>
+                            </div>
+                            <input type="range" id="budget-slider" min="3000" max="50000" step="1000" value="10000" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-400 mt-2">
+                                <span>₹3,000</span>
+                                <span>₹25,000</span>
+                                <span>₹50,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 2: Average Order Value -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <label for="aov-slider" class="text-sm font-semibold text-slate-200">Average Customer Bill / Order Value</label>
+                                <span id="aov-display" class="font-heading text-2xl font-extrabold text-emerald-400">₹1,200</span>
+                            </div>
+                            <input type="range" id="aov-slider" min="200" max="10000" step="100" value="1200" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-400 mt-2">
+                                <span>₹200</span>
+                                <span>₹5,000</span>
+                                <span>₹10,000</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            *Estimates are based on average hyper-local Indian market CPMs, 2.5%–4% inquiry rates, and a conservative 30% walk-in/WhatsApp closing rate.
+                        </p>
+                    </div>
+
+                    <!-- Right: Dynamic Output Cards -->
+                    <div class="lg:col-span-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                            <!-- Output 1: Local Reach -->
+                            <div class="bg-slate-900/90 rounded-2xl p-5 border border-slate-700">
+                                <p class="text-xs font-medium text-slate-400 mb-1">Est. Local People Reached</p>
+                                <p id="est-reach" class="font-heading text-3xl font-extrabold text-white">45,000+</p>
+                                <p class="text-xs text-blue-400 mt-1">Within 5–8 km of your shop</p>
+                            </div>
+                            <!-- Output 2: Monthly Inquiries -->
+                            <div class="bg-slate-900/90 rounded-2xl p-5 border border-slate-700">
+                                <p class="text-xs font-medium text-slate-400 mb-1">Est. Monthly Inquiries</p>
+                                <p id="est-leads" class="font-heading text-3xl font-extrabold text-white">165</p>
+                                <p class="text-xs text-emerald-400 mt-1">Calls & WhatsApp messages</p>
+                            </div>
+                        </div>
+
+                        <!-- Output 3: Potential Revenue Boost -->
+                        <div class="bg-gradient-to-r from-blue-600 to-emerald-600 rounded-2xl p-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-blue-100 mb-1">Potential Monthly Revenue Boost</p>
+                                <p id="est-revenue" class="font-heading text-3xl sm:text-4xl font-extrabold text-white">₹59,400</p>
+                            </div>
+                            <a href="#contact" onclick="preselectService('Online Ads (Meta & Google)')" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-sm shadow-md transition-all shrink-0">
+                                Launch This Plan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3-STEP PROCESS SECTION ==================== -->
+    <section id="process" class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">Simple 3-Step System</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
+                    How Algroww Works
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    We handle 100% of the tech, design, and marketing so you can focus on serving your customers.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Step 1 -->
+                <div class="reveal bg-white rounded-3xl p-8 border border-slate-200/80 shadow-soft relative">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white font-heading font-extrabold text-xl flex items-center justify-center mb-6 shadow-md">
+                        1
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-3">Free Local Audit</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        We analyze your current Google Maps ranking, local competitors, and area demand to create a custom growth roadmap for your shop—completely free.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="reveal bg-white rounded-3xl p-8 border border-slate-200/80 shadow-soft relative">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white font-heading font-extrabold text-xl flex items-center justify-center mb-6 shadow-md">
+                        2
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-3">Website & Setup in 7 Days</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        We launch your mobile-friendly website with WhatsApp ordering, optimize your Google Business Profile, and set up all tracking within 7 days.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="reveal bg-white rounded-3xl p-8 border border-slate-200/80 shadow-soft relative">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white font-heading font-extrabold text-xl flex items-center justify-center mb-6 shadow-md">
+                        3
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-3">Scale with SEO & Ads</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        We activate hyper-local Meta & Google Ads and ongoing Local SEO to drive consistent calls, walk-ins, and repeat customers month after month.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRANSPARENT PRICING SECTION (₹ INR) ==================== -->
+    <section id="pricing" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3">Transparent Pricing</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
+                    Honest Plans Tailored for Local Businesses
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Pick a plan that fits your shop's stage. No hidden fees, cancel anytime.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Tier 1: Starter Shop -->
+                <div class="reveal bg-white rounded-3xl p-8 border border-slate-200 shadow-soft flex flex-col">
+                    <div class="mb-6">
+                        <h3 class="font-heading text-xl font-bold text-slate-900 mb-1">Starter Shop</h3>
+                        <p class="text-sm text-slate-500">Perfect for getting your shop online fast</p>
+                    </div>
+                    <div class="mb-6 pb-6 border-b border-slate-100">
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-heading text-4xl font-extrabold text-slate-900">₹5,999</span>
+                            <span class="text-sm text-slate-500 font-medium">/ one-time</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-3.5 mb-8 flex-1 text-sm text-slate-700">
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Mobile-First Business Website</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Digital Catalog & WhatsApp Order Button</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Google Business Profile & Maps Setup</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Basic On-Page Local SEO</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Delivered in 7 Days</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" onclick="preselectPlan('Starter Shop Plan (₹5,999)', 'Website Design & Development')" class="w-full inline-flex items-center justify-center py-3.5 px-6 rounded-xl bg-slate-100 hover:bg-slate-900 text-slate-900 hover:text-white font-semibold text-sm transition-colors">
+                        Choose Starter Shop
+                    </a>
+                </div>
+
+                <!-- Tier 2: Growth Pro (Most Popular) -->
+                <div class="reveal bg-slate-900 text-white rounded-3xl p-8 border-2 border-blue-500 shadow-2xl relative flex flex-col lg:-translate-y-3">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-blue-600 to-emerald-500 text-white text-xs font-bold uppercase tracking-wider shadow-md">
+                        Most Popular
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="font-heading text-xl font-bold text-white mb-1">Growth Pro</h3>
+                        <p class="text-sm text-slate-400">Complete growth engine for steady local leads</p>
+                    </div>
+                    <div class="mb-6 pb-6 border-b border-slate-800">
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-heading text-4xl font-extrabold text-white">₹11,999</span>
+                            <span class="text-sm text-slate-400 font-medium">/ month</span>
+                        </div>
+                        <p class="text-xs text-emerald-400 mt-1">Includes Free Website Setup</p>
+                    </div>
+                    <ul class="space-y-3.5 mb-8 flex-1 text-sm text-slate-200">
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Everything in Starter Shop</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Monthly Local SEO & Google Maps Ranking</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Instagram & Facebook Hyper-Local Ad Management</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>4 High-Converting Ad Creatives / Month</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Monthly Performance & Lead Report</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" onclick="preselectPlan('Growth Pro Plan (₹11,999/mo)', 'Website + Local SEO + Ads')" class="w-full inline-flex items-center justify-center py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-glow transition-colors">
+                        Get Growth Pro
+                    </a>
+                </div>
+
+                <!-- Tier 3: Local Dominator -->
+                <div class="reveal bg-white rounded-3xl p-8 border border-slate-200 shadow-soft flex flex-col">
+                    <div class="mb-6">
+                        <h3 class="font-heading text-xl font-bold text-slate-900 mb-1">Local Dominator</h3>
+                        <p class="text-sm text-slate-500">Full-scale branding & aggressive market capture</p>
+                    </div>
+                    <div class="mb-6 pb-6 border-b border-slate-100">
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-heading text-4xl font-extrabold text-slate-900">₹19,999</span>
+                            <span class="text-sm text-slate-500 font-medium">/ month</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-3.5 mb-8 flex-1 text-sm text-slate-700">
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Everything in Growth Pro</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Meta Ads + Google Search Ads Management</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>WhatsApp Auto-Reply & Lead Follow-up Setup</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>8 Reels/Post Creatives + Review QR Standee Design</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Dedicated Account Manager</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" onclick="preselectPlan('Local Dominator Plan (₹19,999/mo)', 'Website + Local SEO + Ads')" class="w-full inline-flex items-center justify-center py-3.5 px-6 rounded-xl bg-slate-100 hover:bg-slate-900 text-slate-900 hover:text-white font-semibold text-sm transition-colors">
+                        Choose Local Dominator
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CLIENT RESULTS / TESTIMONIALS ==================== -->
+    <section class="py-20 lg:py-24 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">Real Local Results</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
+                    Local Shop Owners Love Growing With Algroww
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1: Salon -->
+                <div class="reveal bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft flex flex-col">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold w-fit mb-5">
+                        +210% Monthly Bookings
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-1">
+                        "Before Algroww, we only depended on walk-ins. They built our salon website with WhatsApp booking and ranked us #1 on Google Maps. Now 60% of our bridal and haircut appointments come from Google & Instagram."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm">RS</div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-slate-900">Ritu Sharma</h4>
+                            <p class="text-xs text-slate-500">Owner, Glow & Grace Salon</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2: Cafe -->
+                <div class="reveal bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft flex flex-col">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold w-fit mb-5">
+                        3.8x Weekend Footfall
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-1">
+                        "Their hyper-local Instagram ads targeted college students and families within 5 km of our cafe. Our weekend tables are completely full now, and we also get direct WhatsApp party orders every week."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">AK</div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-slate-900">Arjun Kapoor</h4>
+                            <p class="text-xs text-slate-500">Founder, BrewStreet Cafe</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3: Dental Clinic -->
+                <div class="reveal bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft flex flex-col">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold w-fit mb-5">
+                        140+ New Patient Calls/Mo
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-1">
+                        "Algroww redesigned our clinic website and optimized our Google Business Profile. We went from 12 reviews to 180+ five-star reviews and now appear at the top for 'dentist near me' in our area."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">DM</div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm text-slate-900">Dr. Meera Verma</h4>
+                            <p class="text-xs text-slate-500">Director, SmileCare Dental Clinic</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT & APPOINTMENT SECTION ==================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Info Column -->
+                <div class="lg:col-span-5 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3">Let's Grow Together</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
+                        Get Your Free Local Growth Audit
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed mb-8">
+                        Fill out the form and our team will reach out within 2 hours with a personalized plan for your shop's website, Google Maps ranking, and local ads.
+                    </p>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Call / WhatsApp</p>
+                                <p class="font-semibold text-slate-900">+91 93693 09373</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Email Us</p>
+                                <p class="font-semibold text-slate-900">hello@algroww.in</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Working Hours</p>
+                                <p class="font-semibold text-slate-900">Mon – Sat, 10:00 AM – 8:00 PM IST</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Form Column -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-soft">
+                        <form id="inquiry-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <!-- Owner Name -->
+                                <div>
+                                    <label for="owner-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Your Name *</label>
+                                    <input type="text" id="owner-name" required placeholder="e.g. Rajesh Verma" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+                                </div>
+                                <!-- Shop Name -->
+                                <div>
+                                    <label for="shop-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Shop / Business Name *</label>
+                                    <input type="text" id="shop-name" required placeholder="e.g. Verma Electronics" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <!-- Phone Number -->
+                                <div>
+                                    <label for="phone-number" class="block text-sm font-semibold text-slate-700 mb-1.5">Phone / WhatsApp Number *</label>
+                                    <input type="tel" id="phone-number" required placeholder="+91 93693 09373" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+                                </div>
+                                <!-- Service Needed Dropdown -->
+                                <div>
+                                    <label for="service-select" class="block text-sm font-semibold text-slate-700 mb-1.5">Service Needed *</label>
+                                    <select id="service-select" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+                                        <option value="Website + Local SEO + Ads">Website + Local SEO + Ads (Full Growth)</option>
+                                        <option value="Website Design & Development">Website Design & Development</option>
+                                        <option value="Local SEO Marketing">Local SEO & Google Maps Ranking</option>
+                                        <option value="Online Ads (Meta & Google)">Online Ads (Meta & Google)</option>
+                                        <option value="Free Local Growth Audit">Free Local Growth Audit</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Message -->
+                            <div>
+                                <label for="inquiry-message" class="block text-sm font-semibold text-slate-700 mb-1.5">Tell us about your shop or goal</label>
+                                <textarea id="inquiry-message" rows="3" placeholder="e.g. I run a local salon and want more bookings from Instagram and Google Maps..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"></textarea>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-glow transition-all">
+                                    Submit Inquiry
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                                </button>
+                                <button type="button" id="whatsapp-send-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-md transition-all">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.094c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.672-3.094-1.344-5.109-4.484-5.266-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.828 1.359 1.781 2.203 1.219 1.094 2.25 1.438 2.563 1.594.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+                                    </svg>
+                                    Send via WhatsApp
+                                </button>
+                            </div>
+
+                            <!-- Inline Success Feedback Message Box (No alert()) -->
+                            <div id="form-feedback" class="hidden rounded-2xl p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <div>
+                                    <p class="font-bold">Thank you! Your inquiry has been received.</p>
+                                    <p class="text-xs text-emerald-700 mt-0.5">Our Algroww growth specialist will contact you shortly.</p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <!-- Brand Info -->
+                <div class="md:col-span-2">
+                    <a href="#" class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6"></path>
+                            </svg>
+                        </div>
+                        <span class="font-heading font-extrabold text-2xl text-white">Al<span class="text-blue-400">groww</span></span>
+                    </a>
+                    <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+                        Empowering local shops, clinics, cafes, and service vendors with modern websites, #1 Google Maps rankings, and high-ROI local advertising.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#process" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="#calculator" class="hover:text-white transition-colors">Growth Calculator</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition-colors">Pricing Plans</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Free Audit</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Services</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="hover:text-white transition-colors">Shop Websites</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Local SEO & Maps</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Meta & Instagram Ads</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Google Search Ads</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Algroww Digital Agency. All rights reserved.</p>
+                <p>Built to help local businesses grow online.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP CHAT BUTTON ==================== -->
+    <a href="https://wa.me/919369309373?text=Hi%20Algroww!%20I%20would%20like%20to%20know%20more%20about%20growing%20my%20local%20business." target="_blank" rel="noopener noreferrer" aria-label="Chat with Algroww on WhatsApp" class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-3.5 rounded-full shadow-2xl transition-transform hover:scale-105 group">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.094c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.672-3.094-1.344-5.109-4.484-5.266-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.828 1.359 1.781 2.203 1.219 1.094 2.25 1.438 2.563 1.594.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+        </svg>
+        <span class="hidden sm:inline font-semibold text-sm pr-1">Chat Now</span>
+    </a>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            hamburgerIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // 2. Local Growth Estimator Logic
+        const budgetSlider = document.getElementById('budget-slider');
+        const aovSlider = document.getElementById('aov-slider');
+        const budgetDisplay = document.getElementById('budget-display');
+        const aovDisplay = document.getElementById('aov-display');
+        const estReach = document.getElementById('est-reach');
+        const estLeads = document.getElementById('est-leads');
+        const estRevenue = document.getElementById('est-revenue');
+
+        function formatINR(num) {
+            return '₹' + num.toLocaleString('en-IN');
+        }
+
+        function updateEstimator() {
+            const budget = parseInt(budgetSlider.value, 10);
+            const aov = parseInt(aovSlider.value, 10);
+
+            // Realistic local Indian ad math:
+            // ~4.5 local impressions per ₹1 spent
+            const reach = Math.round(budget * 4.5);
+            // ~₹60 average cost per local WhatsApp/call inquiry
+            const leads = Math.max(10, Math.round(budget / 60));
+            // Conservative 30% conversion rate from local inquiries
+            const customers = Math.round(leads * 0.30);
+            const revenue = customers * aov;
+
+            budgetDisplay.textContent = formatINR(budget);
+            aovDisplay.textContent = formatINR(aov);
+            estReach.textContent = reach.toLocaleString('en-IN') + '+';
+            estLeads.textContent = leads.toLocaleString('en-IN');
+            estRevenue.textContent = formatINR(revenue);
+        }
+
+        budgetSlider.addEventListener('input', updateEstimator);
+        aovSlider.addEventListener('input', updateEstimator);
+        updateEstimator(); // Initialize on load
+
+        // 3. Pre-select Service or Pricing Plan in Contact Form
+        function preselectService(serviceName) {
+            const selectEl = document.getElementById('service-select');
+            if (selectEl) {
+                for (let i = 0; i < selectEl.options.length; i++) {
+                    if (selectEl.options[i].value === serviceName) {
+                        selectEl.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+
+        function preselectPlan(planName, serviceCategory) {
+            preselectService(serviceCategory);
+            const msgEl = document.getElementById('inquiry-message');
+            if (msgEl) {
+                msgEl.value = `Hi Algroww, I'm interested in the ${planName}. Please share the next steps for my shop.`;
+            }
+        }
+
+        // 4. Contact Form Submission & Direct WhatsApp Send
+        const inquiryForm = document.getElementById('inquiry-form');
+        const formFeedback = document.getElementById('form-feedback');
+        const whatsappSendBtn = document.getElementById('whatsapp-send-btn');
+
+        inquiryForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Show instant confirmation message
+            formFeedback.classList.remove('hidden');
+            inquiryForm.reset();
+            setTimeout(() => {
+                formFeedback.classList.add('hidden');
+            }, 6000);
+        });
+
+        whatsappSendBtn.addEventListener('click', function() {
+            const name = document.getElementById('owner-name').value.trim() || 'Shop Owner';
+            const shop = document.getElementById('shop-name').value.trim() || 'My Local Shop';
+            const phone = document.getElementById('phone-number').value.trim() || 'Not provided';
+            const service = document.getElementById('service-select').value;
+            const message = document.getElementById('inquiry-message').value.trim() || 'I want to grow my local business online.';
+
+            const waText = `Hi Algroww!%0A*Name:* ${encodeURIComponent(name)}%0A*Shop:* ${encodeURIComponent(shop)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Service:* ${encodeURIComponent(service)}%0A*Message:* ${encodeURIComponent(message)}`;
+            window.open(`https://wa.me/919369309373?text=${waText}`, '_blank', 'noopener,noreferrer');
+        });
+
+        // 5. Scroll Reveal Animation using IntersectionObserver
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
